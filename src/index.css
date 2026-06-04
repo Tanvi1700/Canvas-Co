@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-surface: var(--surface);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-outline: var(--outline);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+
+  --border-radius-default: 0px;
+  --border-radius-lg: 0px;
+  --border-radius-xl: 0px;
+  --border-radius-full: 9999px;
+
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 20px;
+  --spacing-unit: 8px;
+  --spacing-container-max: 1440px;
+  --spacing-margin-desktop: 64px;
+  --spacing-section-gap: 120px;
+
+  --font-family-headline: "Cormorant Garamond", serif;
+  --font-family-body: "Jost", sans-serif;
+  --font-family-display: "Cormorant Garamond", serif;
+}
+
+:root {
+  /* Default is now Dark Mode: Black background and white fonts */
+  --background: #080808; 
+  --on-surface: #f5f5f5; 
+  --on-surface-variant: #b0b0b0; 
+  --primary: #ffffff; 
+  --on-primary: #080808; 
+  --surface: #080808;
+  --surface-container: #141414;
+  --surface-container-low: #0e0e0e;
+  --outline: #262626;
+  --tertiary: #c5a059; /* Gold accent */
+  --on-tertiary: #080808;
+  --secondary: #909090;
+  --secondary-container: #1c1c1c;
+}
+
+.dark {
+  /* Dark mode stays matching or slightly deeper pure black */
+  --background: #020202; 
+  --on-surface: #ffffff; 
+  --on-surface-variant: #cccccc; 
+  --primary: #ffffff; 
+  --on-primary: #020202; 
+  --surface: #020202;
+  --surface-container: #0f0f0f;
+  --surface-container-low: #080808;
+  --outline: #1c1c1c;
+  --tertiary: #c5a059;
+  --on-tertiary: #020202;
+  --secondary: #a0a0a0;
+  --secondary-container: #141414;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  transition-property: color, background-color;
+  transition-duration: 500ms;
+  font-family: 'Jost', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Animations */
+@keyframes reveal-up {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-reveal-up {
+  animation: reveal-up 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loader-overlay {
+  z-index: 9999;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.artwork-hover img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.artwork-hover:hover img {
+  transform: scale(1.05);
+}
+
+/* 3D Gallery Styling */
+.gallery-container {
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.gallery-track {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 400px;
+  margin-left: -150px;
+  margin-top: -200px;
+  backface-visibility: hidden;
+  transition: transform 0.5s, opacity 0.5s;
+}
+
+@media (min-width: 768px) {
+  .gallery-item {
+    width: 450px;
+    height: 600px;
+    margin-left: -225px;
+    margin-top: -300px;
+  }
+}
